@@ -1,0 +1,31 @@
+<meta kind="free" foot="">
+<!-- 속표지(2쪽). 겉표지와 같은 제목 체계, 06안 꺾쇠·형광펜. 범위·구성 줄은 tools/book.py 가 채운다(AUTO 사이). 로고: assets/logo/ -->
+<div class="P"><style>
+.k-01_속표지 .pf{visibility:hidden}
+.fullbleed{position:absolute;inset:0;overflow:hidden}
+.ti{background:#fff;padding:34mm 22mm 20mm}
+.ti .br{position:absolute;width:9mm;height:9mm;border:0 solid #111}
+.ti .br.a{left:14mm;top:14mm;border-left-width:2px;border-top-width:2px}
+.ti .br.b{right:14mm;bottom:14mm;border-right-width:2px;border-bottom-width:2px}
+.ti .kick{font-size:10pt;color:#444;letter-spacing:.02em}
+.ti .t{font-family:"Gmarket Sans";font-weight:700;font-size:30pt;line-height:1.2;letter-spacing:-.02em;margin-top:5mm}
+.ti .t span{background:linear-gradient(transparent 58%,#fff176 58%);padding:0 1mm}
+.ti .rule{width:24mm;border-top:2px solid #111;margin:10mm 0 8mm}
+.ti .feat{font-size:9.6pt;line-height:2;color:#222}
+.ti .feat b{display:inline-block;width:22mm;font-weight:700}
+.ti .bot{position:absolute;left:22mm;right:22mm;bottom:24mm}
+.ti .bot img{height:15mm;display:block}
+</style>
+<div class="fullbleed ti">
+<div class="br a"></div><div class="br b"></div>
+<div class="kick">{{KICK}}</div>
+<div class="t"><span>{{TITLE}}</span><br><span>개념 정리</span></div>
+<div class="rule"></div>
+<div class="feat">
+<!--AUTO--><div><b>범위</b>(book.py가 채움)</div><!--/AUTO-->
+<div><b>정리</b>대단원마다 개념 지도와 단원 마무리, 책 뒤 정답과 풀이</div>
+</div>
+<div class="bot">
+{{LOGO_HTML}}
+</div>
+</div></div>

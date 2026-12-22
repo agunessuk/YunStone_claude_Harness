@@ -1,0 +1,113 @@
+<meta kind="topic" num="12" title="조건문 ① if문과 if~else문" sub="조건식이 참인지 거짓인지에 따라 실행할 명령을 고른다" ref="교과서 124~126쪽">
+
+<div class="L">
+<style>
+pre.code .u3bl{display:inline-block;min-width:16mm;border:1px solid #111;text-align:center;font-family:"Apple SD Gothic Neo";line-height:1.25}
+.u3-two{display:flex;gap:4mm;align-items:flex-start}
+.u3-two > *{flex:1;min-width:0}
+.u3-two pre{margin-top:0}
+.u3-cap{font-size:7.8pt;color:#666;margin:0 0 .6mm}
+</style>
+<h2 class="sh"><b>개념</b> 조건에 따라 실행할 명령을 고르는 조건문</h2>
+<p>프로그램에서 주어진 조건에 따라 명령을 수행해야 할 때 쓰는 구문을 <b>조건문</b>이라 한다. 조건문의 조건식은 비교 연산자나 논리 연산자로 만들고, 그 결과는 <b>참(True)</b> 또는 <b>거짓(False)</b>이다.</p>
+<figure>
+<svg width="470" height="150" viewBox="0 0 540 172" font-family="Apple SD Gothic Neo" font-size="10.5">
+ <defs><marker id="u3k12a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>
+ <g stroke="#111" fill="#fff">
+  <path d="M50,38 L100,16 L150,38 L100,60 Z"/><rect x="55" y="78" width="90" height="24"/><rect x="55" y="128" width="90" height="24"/>
+  <path d="M340,38 L390,16 L440,38 L390,60 Z"/><rect x="255" y="78" width="90" height="24"/><rect x="435" y="78" width="90" height="24"/><rect x="345" y="128" width="90" height="24" fill="#fff176"/>
+ </g>
+ <g stroke="#111" fill="none">
+  <line x1="100" y1="2" x2="100" y2="15" marker-end="url(#u3k12a)"/><line x1="100" y1="60" x2="100" y2="77" marker-end="url(#u3k12a)"/><line x1="100" y1="102" x2="100" y2="127" marker-end="url(#u3k12a)"/>
+  <path d="M150,38 H185 V115 H101" marker-end="url(#u3k12a)"/>
+  <line x1="390" y1="2" x2="390" y2="15" marker-end="url(#u3k12a)"/>
+  <path d="M340,38 H300 V77" marker-end="url(#u3k12a)"/><path d="M440,38 H480 V77" marker-end="url(#u3k12a)"/>
+  <path d="M300,102 V115 H480 V102"/><line x1="390" y1="115" x2="390" y2="127" marker-end="url(#u3k12a)"/>
+ </g>
+ <g text-anchor="middle">
+  <text x="100" y="42">조건식</text><text x="100" y="94">명령문 1</text><text x="100" y="144">명령문 2</text>
+  <text x="390" y="42">조건식</text><text x="300" y="94">명령문 1</text><text x="480" y="94">명령문 2</text><text x="390" y="144">다음 명령문</text>
+ </g>
+ <g font-size="9.5" fill="#555"><text x="106" y="73">참</text><text x="156" y="32">거짓</text><text x="312" y="32">참</text><text x="446" y="32">거짓</text></g>
+ <g text-anchor="middle" font-weight="700"><text x="100" y="168">if문</text><text x="390" y="168">if~else문</text></g>
+</svg>
+</figure>
+<p><b>if문</b>은 가장 단순한 조건문으로, 조건식이 참일 때만 명령문 1을 실행한다. 거짓이면 명령문 1을 건너뛴다. <b>if~else문</b>은 조건식이 참일 때와 거짓일 때 실행하는 명령문이 다르다. 둘 중 <em>정확히 하나</em>만 실행된다.</p>
+
+<h2 class="sh"><b>개념</b> 들여쓰기가 블록을 만든다</h2>
+<p>조건식 뒤에는 콜론(:)을 쓰고, 참일 때 실행할 명령문들은 <b>들여쓰기</b>를 한다. 들여쓰기는 코드 블록을 구분하여 프로그램 구조를 명확하게 만든다. 아래에서 03행은 if 블록 안이지만, 들여쓰지 않은 04행은 블록 밖이므로 조건과 상관없이 <em>무조건 실행</em>된다.</p>
+<div class="u3-two">
+<pre class="code" data-id="12a"><span class="ln">01</span>score = int(input("점수: "))
+<span class="ln">02</span>if score &gt;= 90:
+<span class="ln">03</span>    print("우수상 대상입니다.")
+<span class="ln">04</span>print("수고했습니다.")</pre>
+<div><pre class="out" data-for="12a" data-in="95">점수: <b>95</b>
+우수상 대상입니다.
+수고했습니다.</pre>
+<pre class="out" data-for="12a" data-in="80">점수: <b>80</b>
+수고했습니다.</pre></div>
+</div>
+
+<div class="keybox box"><div class="bt">핵심 정리</div>
+<div class="u3-two">
+<pre class="code" data-id="12f1" data-norun="1" style="margin:0">if 조건식:
+    명령문 1   <span class="c"># 참일 때만</span>
+명령문 2       <span class="c"># 항상 실행</span></pre>
+<pre class="code" data-id="12f2" data-norun="1" style="margin:0">if 조건식:
+    명령문 1   <span class="c"># 참일 때</span>
+else:
+    명령문 2   <span class="c"># 거짓일 때</span></pre>
+</div>
+<ul style="margin-top:2mm">
+<li>조건식 뒤와 else 뒤에는 <b>콜론(:)</b>을 쓴다.</li>
+<li>같은 블록의 명령문은 <b>같은 칸 수만큼 들여쓴다</b>. <code>==</code>는 '같다'를 비교한다(<code>=</code>는 대입).</li>
+</ul></div>
+</div>
+
+<div class="R">
+<div class="example box"><div class="bt">대표 예제</div>
+<p>다음 프로그램에 (1) 36.9, (2) 37.5를 입력하였을 때의 실행 결과를 각각 쓰시오.</p>
+<pre class="code" data-id="12b"><span class="ln">01</span>t = float(input("체온: "))
+<span class="ln">02</span>if t &gt;= 37.5:
+<span class="ln">03</span>    print("발열")
+<span class="ln">04</span>    print("보건실로 가세요.")
+<span class="ln">05</span>else:
+<span class="ln">06</span>    print("정상")
+<span class="ln">07</span>print("측정 끝")</pre>
+<div class="sol"><div class="solt">풀이</div>
+<p>(1) <code>36.9 &gt;= 37.5</code>는 거짓이므로 else 블록(06행)을 실행하고, 블록 밖 07행을 실행한다.<br>(2) <code>37.5 &gt;= 37.5</code>는 참이므로(같은 값도 포함) 03~04행을 실행하고, 07행을 실행한다.</p>
+<div class="u3-two">
+<pre class="out" data-for="12b" data-in="36.9">체온: <b>36.9</b>
+정상
+측정 끝</pre>
+<pre class="out" data-for="12b" data-in="37.5">체온: <b>37.5</b>
+발열
+보건실로 가세요.
+측정 끝</pre>
+</div></div>
+</div>
+
+<div class="check box"><div class="bt">확인 문제</div>
+<ol>
+<li>두 프로그램 A, B에 똑같이 3을 입력하였을 때의 실행 결과를 각각 쓰시오.
+<div class="u3-two" style="margin-top:1mm">
+<div><p class="u3-cap">A</p><pre class="code" data-id="12c1"><span class="ln">01</span>n = int(input())
+<span class="ln">02</span>if n &gt; 5:
+<span class="ln">03</span>    print("크다")
+<span class="ln">04</span>    print("끝")</pre></div>
+<div><p class="u3-cap">B</p><pre class="code" data-id="12c2"><span class="ln">01</span>n = int(input())
+<span class="ln">02</span>if n &gt; 5:
+<span class="ln">03</span>    print("크다")
+<span class="ln">04</span>print("끝")</pre></div>
+</div><div class="space" style="--s:5mm"></div></li>
+<li>정수를 입력받아 짝수이면 '짝수', 홀수이면 '홀수'를 출력하는 프로그램이다. ㉠에 알맞은 조건식을 쓰시오.
+<pre class="code" data-id="12d"><span class="ln">01</span>n = int(input("정수: "))
+<span class="ln">02</span>if <span class="u3bl">㉠</span>:
+<span class="ln">03</span>    print("짝수")
+<span class="ln">04</span>else:
+<span class="ln">05</span>    print("홀수")</pre><div class="space" style="--s:4mm"></div></li>
+</ol></div>
+
+<div class="tbcheck box"><div class="bt">교과서 체크</div>
+<p>교과서 코드는 <code>if speed &gt; 30 :</code>처럼 콜론 앞을 한 칸 띄우고 두 칸쯤 들여쓴다. 이 책은 파이썬에서 널리 쓰는 방식대로 콜론을 붙이고 네 칸 들여쓴다. <em>같은 블록끼리 칸 수만 맞으면 실행 결과는 같다.</em></p></div>
+</div>

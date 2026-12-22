@@ -1,0 +1,81 @@
+<meta kind="topic" num="01" title="인공지능과 기계학습" sub="규칙을 사람이 주는가, 기계가 스스로 찾는가" ref="교과서 11~15쪽">
+
+<div class="L">
+<h2 class="sh"><b>개념</b> 인공지능은 데이터·모델·학습으로 움직인다</h2>
+<p><b>인공지능</b>은 인식, 학습, 추론, 행동처럼 사람의 지적 능력을 컴퓨터가 할 수 있도록 만든 기술이다. 이 말은 1956년 다트머스 회의에서 처음 쓰였다. 인공지능은 다음 세 요소로 이루어지고, 각 요소에 수학이 쓰인다.</p>
+<table class="tt left">
+<thead><tr><th>요소</th><th>하는 일</th><th>쓰이는 수학</th></tr></thead>
+<tbody>
+<tr><td><b>데이터</b></td><td>학습과 판단의 출발점</td><td>집합, 벡터, 행렬로 나타냄</td></tr>
+<tr><td><b>모델</b></td><td>입력과 출력 사이의 관계를 나타냄</td><td>주로 함수</td></tr>
+<tr><td><b>학습</b></td><td>데이터로 모델을 가장 좋게 만듦</td><td>미분, 확률</td></tr>
+</tbody></table>
+
+<h2 class="sh"><b>개념</b> 기계학습은 규칙을 스스로 찾는다</h2>
+<p>기존 프로그램은 <em>사람이 정해 준 규칙</em>으로 답을 낸다. <b>기계학습</b>은 입력과 출력 데이터에서 <em>규칙(함수)을 스스로 찾고</em>, 그 규칙을 새 입력에 적용하여 판단하거나 예측한다.</p>
+<figure>
+<svg width="560" height="118" viewBox="0 0 560 118" font-family="Apple SD Gothic Neo" font-size="11">
+ <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>
+ <text x="0" y="14" font-weight="700">기존 프로그램</text>
+ <rect x="0" y="24" width="60" height="34" fill="none" stroke="#111"/><text x="30" y="45" text-anchor="middle">입력 4</text>
+ <line x1="60" y1="41" x2="88" y2="41" stroke="#111" marker-end="url(#a1)"/>
+ <rect x="90" y="24" width="96" height="34" fill="#f6f6f6" stroke="#111"/><text x="138" y="39" text-anchor="middle" font-family="Times New Roman" font-size="12">● × 2 + 1</text><text x="138" y="53" text-anchor="middle" font-size="9" fill="#555">사람이 정한 규칙</text>
+ <line x1="186" y1="41" x2="214" y2="41" stroke="#111" marker-end="url(#a1)"/>
+ <rect x="216" y="24" width="60" height="34" fill="none" stroke="#111"/><text x="246" y="45" text-anchor="middle">출력 9</text>
+ <line x1="290" y1="6" x2="290" y2="112" stroke="#bbb" stroke-dasharray="3 3"/>
+ <text x="302" y="14" font-weight="700">기계학습</text>
+ <rect x="302" y="24" width="104" height="58" fill="none" stroke="#111"/>
+ <text x="354" y="40" text-anchor="middle" font-size="9" fill="#555">데이터 (입력, 출력)</text>
+ <text x="354" y="56" text-anchor="middle" font-family="Times New Roman" font-size="12">(1, 4)  (2, 7)</text>
+ <text x="354" y="72" text-anchor="middle" font-family="Times New Roman" font-size="12">(4, 13)  ⋯</text>
+ <line x1="406" y1="53" x2="434" y2="53" stroke="#111" marker-end="url(#a1)"/>
+ <rect x="436" y="24" width="120" height="58" fill="#fff176" stroke="#111"/>
+ <text x="496" y="50" text-anchor="middle" font-family="Times New Roman" font-size="13">● × 3 + 1</text><text x="496" y="66" text-anchor="middle" font-size="9" fill="#333">스스로 찾은 규칙</text>
+ <text x="496" y="104" text-anchor="middle" font-size="10">새 입력 5 → 출력 16 (예측)</text>
+ <line x1="496" y1="82" x2="496" y2="92" stroke="#111"/>
+</svg>
+</figure>
+<p>기계학습은 학습시키는 방법에 따라 세 가지로 나눈다.</p>
+<table class="tt left">
+<thead><tr><th>종류</th><th>학습 방법</th><th>활용 예</th></tr></thead>
+<tbody>
+<tr><td><b>지도학습</b></td><td>입력과 정답(출력)을 함께 주고 학습</td><td>스팸 메일 분류, 질병 판단</td></tr>
+<tr><td><b>비지도학습</b></td><td>정답 없이 데이터 속 숨은 패턴을 찾음</td><td>비슷한 고객끼리 묶기</td></tr>
+<tr><td><b>강화 학습</b></td><td>행동마다 받는 보상으로 최적의 행동을 찾음</td><td>바둑 인공지능, 로봇 보행</td></tr>
+</tbody></table>
+
+<div class="keybox box"><div class="bt">핵심 정리</div>
+<ul>
+<li>(인공지능) $\supset$ (기계학습) $\supset$ (딥러닝) — 기계학습은 인공지능을 만드는 대표 기술이고, 딥러닝은 기계학습의 한 방법이다.</li>
+<li><b>훈련 데이터</b>: 학습시키려고 주는 데이터 / <b>레이블링</b>: 훈련 데이터에 정답을 달아 주는 것</li>
+<li>정답이 있으면 지도학습, 정답 없이 묶으면 비지도학습, 보상으로 배우면 강화 학습</li>
+</ul></div>
+
+</div>
+
+<div class="R">
+<div class="example box"><div class="bt">대표 예제</div>
+<p>다음 사례에 쓰인 기계학습의 종류를 각각 쓰시오.</p>
+<p class="q2">(가) 폐렴 여부가 표시된 X선 사진 10만 장으로 학습하여, 새 사진의 폐렴 여부를 판단한다.<br>
+(나) 온라인 서점 회원들의 구매 기록만으로 취향이 비슷한 회원끼리 묶는다.<br>
+(다) 로봇이 넘어지면 점수를 잃고 오래 걸으면 점수를 얻으며 걷는 방법을 익힌다.</p>
+<div class="sol"><div class="solt">풀이</div>
+<p>(가) 사진마다 정답(폐렴 여부)이 달려 있으므로 <b>지도학습</b>이다.</p>
+<p>(나) 정답 없이 비슷한 것끼리 묶으므로 <b>비지도학습</b>이다.</p>
+<p>(다) 행동에 따라 보상(점수)을 받으며 배우므로 <b>강화 학습</b>이다.</p></div>
+</div>
+
+<div class="check box"><div class="bt">확인 문제</div>
+<ol>
+<li>어떤 기계학습 모델이 입력 1, 2, 3, 4에 대하여 각각 5, 7, 9, 11을 출력하는 데이터를 학습하였다. 이 모델이 찾은 규칙을 $● \times a+b$ 꼴로 나타내고, 입력 10에 대한 출력을 구하시오.<div class="space" style="--s:12mm"></div></li>
+<li>인공지능(AI), 기계학습(ML), 딥러닝(DL) 사이의 관계로 옳은 것은?
+<div class="choices"><span>① $\text{AI}\subset\text{ML}\subset\text{DL}$</span><span>② $\text{DL}\subset\text{ML}\subset\text{AI}$</span><span>③ $\text{ML}\subset\text{DL}\subset\text{AI}$</span><span>④ $\text{DL}\subset\text{AI}\subset\text{ML}$</span></div><div class="space" style="--s:4mm"></div></li>
+<li><span class="tag">서술형</span> 지도학습에서 레이블링이 꼭 필요한 이유를 설명하시오.<div class="space" style="--s:14mm"></div></li>
+</ol></div>
+
+<div class="tbcheck box"><div class="bt">교과서 체크</div>
+<p>교과서 본문은 포함 관계를 (인공지능) $\supset$ (기계학습) $\supset$ (딥러닝)으로 쓰지만, 마무리 문제는 $\subset$ 방향으로 묻는다. 기호의 열린 쪽이 더 큰 집합이다.</p></div>
+
+<div class="more box"><div class="bt">더 알아보기</div>
+<p><b>인공지능 속 수학</b> &nbsp;음성 인식에서는 복잡한 소리의 파동을 주기가 다른 여러 삼각함수의 합으로 나누어 분석한다. 이미지 인식에서는 각 픽셀의 색을 수로 바꾸어 행렬로 나타낸다(Ⅲ단원). 모델을 가장 좋게 만드는 학습 과정에는 미분이 쓰인다(Ⅳ단원).</p></div>
+</div>

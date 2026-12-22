@@ -1,0 +1,124 @@
+/* 06안 "흑백 미니멀 · 형광펜" — docs/양식규칙.md 기준. 시안 design/시안_v1/06.html 에서 옮김 */
+@page { size: 188mm 257mm; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+:root { --h: #fff176 }
+html, body { background: #fff }
+body { font-family: "Apple SD Gothic Neo", sans-serif; color: #1d1d1f; font-size: 9.3pt; line-height: 1.62; letter-spacing: -0.01em; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.page { position: relative; width: 188mm; height: 257mm; padding: 16mm 15mm 16mm 18mm; overflow: hidden; break-after: page }
+.page.right { padding: 16mm 18mm 16mm 15mm }
+
+/* 수식 */
+.mx { white-space: nowrap }
+.mx i { font-family: "Times New Roman", "STIXGeneral", serif; font-style: italic; font-size: 1.12em; padding: 0 .04em }
+.mx { font-family: "Times New Roman", "STIXGeneral", serif }
+.mx .tx { font-family: "Apple SD Gothic Neo", sans-serif }
+.mx .op { padding: 0 .18em }
+.mx sub, .mx sup { font-size: .68em; line-height: 0 }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .92em; line-height: 1.15; margin: 0 .1em }
+.fr > span:first-child { border-bottom: .8px solid currentColor; padding: 0 .15em }
+.sq { border-top: .8px solid currentColor; padding: 0 .1em }
+.mat { display: inline-block; vertical-align: middle; position: relative; padding: 0 5px; margin: 1px 2px }
+.mat::before, .mat::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; border: 1px solid #222 }
+.mat::before { left: 0; border-right: 0; border-radius: 6px 0 0 6px }
+.mat::after { right: 0; border-left: 0; border-radius: 0 6px 6px 0 }
+.mat .mg { display: inline-grid; font-size: 1.05em; line-height: 1.25 }
+.mat .mg span { padding: 0 5px; text-align: center }
+.cases { display: inline-flex; align-items: stretch; vertical-align: middle; margin-left: .15em }
+.cases::before { content: ""; width: 6px; border: 1px solid #222; border-right: 0; border-radius: 6px 0 0 6px; margin-right: 4px }
+.cg { display: inline-grid; grid-template-columns: auto auto; column-gap: 1.2em; line-height: 1.35 }
+.hlv { color: #c8102e; font-weight: bold }
+.eq { text-align: center; font-size: 1.05em; margin: 2mm 0 2.5mm }
+
+p { margin: 0 0 2.2mm }
+ul, ol { padding-left: 5mm }
+li { margin-bottom: 1.4mm }
+b, strong { font-weight: 700 }
+em { font-style: normal; background: linear-gradient(transparent 55%, var(--h) 55%) }
+.note { font-size: 8pt; color: #666 }
+
+/* 꼭지 머리 */
+.khead { position: relative; margin-bottom: 5mm }
+.unit { font-size: 8pt; color: #777 }
+.tbref { position: absolute; top: 0; right: 0; font-size: 8pt; color: #888 }
+.knum { display: inline-block; font-family: "Gmarket Sans"; font-weight: 700; font-size: 10pt; background: #111; color: #fff; padding: .5mm 2.5mm; margin: 2mm 0 1.5mm }
+h1 { font-family: "Gmarket Sans"; font-weight: 700; font-size: 22pt; line-height: 1.15; background: linear-gradient(transparent 58%, var(--h) 58%); display: inline }
+.khead h1 { display: inline }
+.ksub { color: #444; margin: 2mm 0 0 }
+.sh { font-size: 10.5pt; margin: 3.5mm 0 1.5mm; font-weight: 700 }
+.sh:first-child { margin-top: 0 }
+.sh b { margin-right: 2mm }
+
+/* 박스: 모서리 꺾쇠 */
+.box { position: relative; padding: 3.5mm 4.5mm; margin-top: 4.5mm }
+.box:first-child { margin-top: 0 }
+.box::before, .box::after { content: ""; position: absolute; width: 5mm; height: 5mm; border: 1.5px solid #111 }
+.box::before { top: 0; left: 0; border-right: 0; border-bottom: 0 }
+.box::after { bottom: 0; right: 0; border-left: 0; border-top: 0 }
+.bt { font-weight: 800; font-size: 9.5pt; margin-bottom: 1.5mm }
+.keybox { background: #f6f6f6 }
+.keybox p:last-child, .box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0 }
+.tbcheck .bt::before { content: "! " }
+.more, .tool { color: #444 }
+.check ol > li { margin-bottom: 3mm }
+.check ol > li:last-child { margin-bottom: 0 }
+.sol { margin-top: 2.5mm; font-size: 9pt }
+.solt { font-weight: 700; margin-bottom: .8mm }
+.sol p { margin-bottom: 1.2mm }
+.tag { font-size: 7.5pt; border: 1px solid currentColor; padding: 0 1.2mm; border-radius: 2px; margin-right: 1mm; white-space: nowrap }
+.q2 { margin-left: 2mm }
+.choices { display: flex; flex-wrap: wrap; column-gap: 6mm; margin: 1mm 0 0 1mm }
+.space { height: var(--s, 14mm) }
+
+/* 표 */
+table.tt { border-collapse: collapse; margin: 1.5mm auto 2.5mm; font-size: 8.8pt; text-align: center }
+table.tt th, table.tt td { border-top: .6px solid #999; border-bottom: .6px solid #999; padding: .6mm 3mm; font-weight: 400 }
+table.tt thead th { border-top: 1.4px solid #111; border-bottom: 1px solid #111; font-weight: 700 }
+table.tt tbody tr:last-child td { border-bottom: 1.4px solid #111 }
+table.tt td.y, table.tt th.y { background: #f2f2f2 }
+table.tt.left td { text-align: left }
+figure { margin: 2.5mm 0 3mm; text-align: center }
+figure svg { max-width: 100% }
+figcaption { font-size: 7.8pt; color: #666; margin-top: 1mm }
+.cols { display: flex; gap: 5mm; align-items: flex-start }
+.cols > * { flex: 1 }
+
+/* 쪽 번호 */
+.pf { position: absolute; bottom: 9mm; left: 18mm; right: 15mm; display: flex; gap: 4mm; font-size: 8pt; color: #777; align-items: center }
+.page.right .pf { left: 15mm; right: 18mm; justify-content: flex-end }
+.pn { font-weight: 700; color: #222 }
+
+/* 대단원 도입 */
+.intro .ino { font-family: "Times New Roman", serif; font-weight: 400; font-size: 64pt; line-height: 1; margin-top: 30mm }
+.intro h1.ut { font-size: 26pt; display: inline; margin-top: 4mm }
+.intro .lead { margin: 8mm 0 10mm; font-size: 10pt; color: #333; max-width: 120mm }
+.intro .toc { border-top: 1.5px solid #111; margin-top: 4mm }
+.intro .toc div { display: flex; justify-content: space-between; border-bottom: .6px solid #bbb; padding: 2.2mm 0; font-size: 10pt }
+.intro .toc b { font-family: "Gmarket Sans"; font-weight: 700; margin-right: 4mm }
+.intro .pre { margin-top: 10mm }
+
+/* 개념 지도·마무리 */
+.ptitle { font-family: "Gmarket Sans"; font-weight: 700; font-size: 16pt; margin-bottom: 5mm }
+.ptitle span { background: linear-gradient(transparent 58%, var(--h) 58%) }
+.review ol { padding-left: 0; list-style: none; counter-reset: q }
+.review ol > li { counter-increment: q; position: relative; padding-left: 8mm; margin-bottom: 4mm }
+.review ol > li::before { content: counter(q, decimal-leading-zero); position: absolute; left: 0; font-family: "Gmarket Sans"; font-weight: 700 }
+.lv { font-size: 8pt; font-weight: 700; margin: 4mm 0 2mm; padding-bottom: 1mm; border-bottom: 1px solid #111 }
+
+/* 추가 수식 (Ⅱ~Ⅳ단원용) */
+.mx .vec{display:inline-block;position:relative;padding-top:.15em}
+.mx .vec::before{content:"→";position:absolute;left:50%;top:-.55em;transform:translateX(-50%) scaleX(.9);font-size:.75em;font-style:normal}
+.mx .ovl{border-top:.07em solid currentColor;padding-top:.05em}
+.mx .hat{display:inline-block;position:relative}
+.mx .hat::before{content:"^";position:absolute;left:50%;top:-.55em;transform:translateX(-50%);font-size:.8em;font-style:normal}
+.mx .lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:baseline;line-height:1.1;margin-right:.3em}
+.fr > span:last-child:has(.vec){padding-top:.35em}
+.mx .lim .lu{font-size:.68em}
+
+/* 코드 (정보·인공지능 기초용) — 바탕 없이 왼쪽 굵은 선. 출력은 회색 선 */
+pre.code, pre.out { font-family: "Menlo", "D2Coding", monospace; font-size: 7.8pt; line-height: 1.5; padding: 1.2mm 0 1.2mm 3.2mm; margin: 1.5mm 0 2.5mm; white-space: pre-wrap; word-break: break-all; letter-spacing: 0 }
+pre.code { border-left: 2px solid #111 }
+pre.out { border-left: 2px solid #bbb; color: #444 }
+pre.code .c { color: #888 }
+pre.code .k { font-weight: 700 }
+pre .ln { color: #aaa; display: inline-block; width: 5mm }
+code { font-family: "Menlo", monospace; font-size: .88em; background: #f2f2f2; padding: 0 .7mm; border-radius: .4mm }

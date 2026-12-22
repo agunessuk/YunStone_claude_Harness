@@ -1,0 +1,59 @@
+<meta kind="topic" num="03" title="명제와 논리 연산" sub="참은 1, 거짓은 0으로 계산한다" ref="교과서 21~22쪽">
+
+<div class="L">
+<h2 class="sh"><b>개념</b> 명제와 진릿값</h2>
+<p><b>명제</b>는 참인지 거짓인지 분명하게 구분할 수 있는 문장이나 식이다. 명제의 참, 거짓을 <b>진릿값</b>이라 하고, 참은 T, 거짓은 F로 나타낸다. 컴퓨터에서는 <em>참을 1, 거짓을 0</em>으로 나타내어 계산한다.</p>
+
+<h2 class="sh"><b>개념</b> 네 가지 논리 연산</h2>
+<p>두 명제 $p, q$로 새로운 명제(합성 명제)를 만드는 대표적인 논리 연산은 다음과 같다.</p>
+<table class="tt left">
+<thead><tr><th>연산</th><th>기호 · 읽기</th><th>진릿값이 참(1)인 경우</th></tr></thead>
+<tbody>
+<tr><td><b>NOT</b> 부정</td><td>$\sim p$ &nbsp;(not $p$)</td><td>$p$가 거짓일 때</td></tr>
+<tr><td><b>OR</b> 논리합</td><td>$p\lor q$ &nbsp;($p$ or $q$)</td><td>$p, q$ 중 하나라도 참일 때</td></tr>
+<tr><td><b>AND</b> 논리곱</td><td>$p\land q$ &nbsp;($p$ and $q$)</td><td>$p, q$가 모두 참일 때</td></tr>
+<tr><td><b>XOR</b> 배타적 논리합</td><td>$p\oplus q$</td><td>$p, q$ 중 하나만 참일 때</td></tr>
+</tbody></table>
+<p>참을 1, 거짓을 0으로 놓고 모든 경우의 진릿값을 정리한 표를 <b>진리표</b>라 한다.</p>
+<table class="tt">
+<thead><tr><th>$p$</th><th>$q$</th><th>$\sim p$</th><th>$p\lor q$</th><th>$p\land q$</th><th class="y">$p\oplus q$</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="y">0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="y">1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="y">1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="y">0</td></tr>
+</tbody></table>
+
+<div class="keybox box"><div class="bt">핵심 정리</div>
+<ul>
+<li><b>OR</b>: 하나라도 1이면 1 &emsp; <b>AND</b>: 모두 1일 때만 1 (두 값을 곱한 것과 같다)</li>
+<li><b>XOR</b>: <em>두 값이 서로 다르면 1</em>, 같으면 0</li>
+<li><b>NOT</b>: 1과 0을 서로 바꾼다.</li>
+</ul></div>
+
+<div class="tbcheck box"><div class="bt">교과서 체크</div>
+<p>일상어 '또는'은 보통 OR이다. "커피 또는 차"에서 둘 다 마셔도 참이다. 둘 중 <b>하나만</b>이어야 할 때가 XOR이다.</p></div>
+</div>
+
+<div class="R">
+<div class="example box"><div class="bt">대표 예제</div>
+<p>두 명제 $p$: "21과 10은 서로소이다.", $q$: "모든 소수는 홀수이다."에 대하여 다음 명제의 진릿값을 1 또는 0으로 나타내시오.</p>
+<p class="q2">(1) $\sim p$ &emsp; (2) $p\lor q$ &emsp; (3) $p\land q$ &emsp; (4) $p\oplus q$</p>
+<div class="sol"><div class="solt">풀이</div>
+<p>21과 10의 최대공약수는 1이므로 $p$는 참(1)이다. 2는 소수이지만 짝수이므로 $q$는 거짓(0)이다.</p>
+<p>(1) 0 &emsp; (2) 1 &emsp; (3) 0 &emsp; (4) $p, q$ 중 하나만 참이므로 1</p></div>
+</div>
+
+<div class="check box"><div class="bt">확인 문제</div>
+<ol>
+<li>두 명제 $p$: "$i^2=-1$ 이다.", $q$: "방정식 $x^2=4$의 해는 $x=2$뿐이다."에 대하여 $p\land q$와 $p\oplus q$의 진릿값을 각각 구하시오. (단, $i=\sqrt{-1}$)<div class="space" style="--s:9mm"></div></li>
+<li>세 명제 $p, q, r$의 진릿값이 다음과 같을 때, $(p\oplus q)\land r$의 진릿값을 빈칸에 써넣으시오.
+<table class="tt" style="margin-top:2mm">
+<thead><tr><th>$p$</th><th>$q$</th><th>$r$</th><th>$(p\oplus q)\land r$</th></tr></thead>
+<tbody><tr><td>1</td><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>0</td><td>1</td><td></td></tr><tr><td>0</td><td>1</td><td>0</td><td></td></tr><tr><td>0</td><td>0</td><td>1</td><td></td></tr></tbody></table></li>
+<li><span class="tag">서술형</span> 진리표를 이용하여 $\sim(p\land q)$와 $(\sim p)\lor(\sim q)$의 진릿값이 항상 같은지 확인하시오.<div class="space" style="--s:12mm"></div></li>
+</ol></div>
+
+<div class="more box"><div class="bt">더 알아보기</div>
+<p><b>논리 연산과 집합</b> &nbsp;명제 $p, q$를 참이 되게 하는 것의 집합을 $P, Q$라 하면 $p\lor q$는 $P\cup Q$, $p\land q$는 $P\cap Q$, $\sim p$는 $P^C$에 대응한다. $p\oplus q$는 $P\cup Q$에서 $P\cap Q$를 뺀 부분이다.</p></div>
+</div>

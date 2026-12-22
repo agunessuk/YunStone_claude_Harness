@@ -1,0 +1,80 @@
+<meta kind="topic" num="06" title="전문가 시스템과 순서도" sub="규칙으로 추론하고, 절차를 그림으로 나타낸다" ref="교과서 26~29쪽">
+
+<div class="L">
+<h2 class="sh"><b>개념</b> 규칙으로 추론하는 전문가 시스템</h2>
+<p><b>전문가 시스템</b>은 전문가의 지식을 규칙으로 모아 두고, 질문이 들어오면 규칙과 사실로부터 추론하여 답하는 인공지능이다. 1960년대에 개발되어 1980년대에 널리 쓰였고, 지금도 예약·진단 시스템 등에 쓰인다.</p>
+<table class="tt left">
+<thead><tr><th>구성 요소</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td><b>지식 베이스</b></td><td>전문 지식을 '~이면 ~이다' 꼴의 규칙으로 저장한다.</td></tr>
+<tr><td><b>추론 엔진</b></td><td>규칙과 주어진 사실로부터 새로운 사실(결론)을 찾는다.</td></tr>
+<tr><td><b>사용자 인터페이스</b></td><td>사용자와 시스템이 질문과 답을 주고받게 한다.</td></tr>
+</tbody></table>
+<figure>
+<svg width="540" height="62" viewBox="0 0 540 62" font-family="Apple SD Gothic Neo" font-size="10.5">
+ <defs><marker id="a6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>
+ <rect x="0" y="6" width="150" height="50" fill="none" stroke="#111"/><text x="8" y="22" font-weight="700">사실</text><text x="8" y="37">강수 확률 70 %</text><text x="8" y="51">오늘 외출함</text>
+ <line x1="150" y1="31" x2="178" y2="31" stroke="#111" marker-end="url(#a6)"/>
+ <rect x="180" y="6" width="220" height="50" fill="#f6f6f6" stroke="#111"/><text x="188" y="22" font-weight="700">규칙 (지식 베이스)</text><text x="188" y="37">① 강수 확률이 60 % 이상이면 비 예보</text><text x="188" y="51">② 비 예보이고 외출하면 우산이 필요</text>
+ <line x1="400" y1="31" x2="428" y2="31" stroke="#111" marker-end="url(#a6)"/>
+ <rect x="430" y="6" width="110" height="50" fill="#fff176" stroke="#111"/><text x="438" y="22" font-weight="700">결론 (추론)</text><text x="438" y="37">① → 비 예보</text><text x="438" y="51">② → 우산 필요</text>
+</svg></figure>
+<p>참, 거짓만이 아니라 0과 1 사이의 값으로 '얼마나 그런지'를 나타내는 <b>퍼지 이론</b>과, 불확실한 상황을 다루는 <b>확률</b>도 쓰인다.</p>
+
+<h2 class="sh"><b>개념</b> 알고리즘과 순서도</h2>
+<p>문제를 해결하는 계산 방법이나 처리 순서를 <b>알고리즘</b>이라 하고, 알고리즘을 약속된 기호로 나타낸 그림을 <b>순서도</b>라 한다.</p>
+<figure>
+<svg width="560" height="60" viewBox="0 0 560 60" font-family="Apple SD Gothic Neo" font-size="10.5" text-anchor="middle">
+ <rect x="10" y="6" width="80" height="26" rx="13" fill="none" stroke="#111"/><text x="50" y="50">단말 (시작·끝)</text>
+ <rect x="125" y="6" width="80" height="26" fill="none" stroke="#111"/><text x="165" y="50">처리 (계산·대입)</text>
+ <path d="M280 4 L322 19 L280 34 L238 19 Z" fill="none" stroke="#111"/><text x="280" y="50">판단 (조건 비교)</text>
+ <path d="M355 6 H435 V28 Q415 20 395 28 T355 28 Z" fill="none" stroke="#111"/><text x="395" y="50">출력 (결과 출력)</text>
+ <line x1="470" y1="19" x2="540" y2="19" stroke="#111" marker-end="url(#a6)"/><text x="505" y="50">흐름선</text>
+</svg></figure>
+
+<div class="keybox box"><div class="bt">핵심 정리</div>
+<ul>
+<li>전문가 시스템 = 지식 베이스(규칙) + 추론 엔진(추론) + 사용자 인터페이스(소통)</li>
+<li>순서도의 판단 기호는 조건이 참인지 거짓인지에 따라 흐름을 나눈다.</li>
+<li>$a\leftarrow b$ 는 '$a$에 $b$를 대입한다'는 뜻이다. 예: $s\leftarrow s+n$</li>
+</ul></div>
+</div>
+
+<div class="R">
+<div class="example box"><div class="bt">대표 예제</div>
+<div class="cols">
+<div style="flex:0 0 46mm">
+<svg width="170" height="232" viewBox="0 0 170 232" font-family="Apple SD Gothic Neo" font-size="10.5" text-anchor="middle">
+ <defs><marker id="b6" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#111"/></marker></defs>
+ <g stroke="#111" fill="none">
+ <rect x="45" y="2" width="70" height="20" rx="10"/><rect x="35" y="34" width="90" height="22"/><rect x="45" y="68" width="70" height="22"/><rect x="45" y="102" width="70" height="22"/>
+ <path d="M80 136 L118 152 L80 168 L42 152 Z"/><path d="M45 180 H115 V198 Q98 191 80 198 T45 198 Z"/><rect x="45" y="210" width="70" height="20" rx="10"/>
+ <g marker-end="url(#b6)"><line x1="80" y1="22" x2="80" y2="33"/><line x1="80" y1="56" x2="80" y2="67"/><line x1="80" y1="90" x2="80" y2="101"/><line x1="80" y1="124" x2="80" y2="135"/><line x1="80" y1="168" x2="80" y2="179"/><line x1="80" y1="198" x2="80" y2="209"/>
+ <polyline points="118,152 150,152 150,79 116,79"/></g></g>
+ <text x="80" y="16">시작</text><text x="80" y="49" font-family="Times New Roman" font-style="italic">n ← 1, s ← 0</text>
+ <text x="80" y="83" font-family="Times New Roman" font-style="italic">s ← s + n</text><text x="80" y="117" font-family="Times New Roman" font-style="italic">n ← n + 2</text>
+ <text x="80" y="156" font-family="Times New Roman" font-style="italic">n &gt; 9 ?</text>
+ <text x="80" y="192"><tspan font-family="Times New Roman" font-style="italic">s</tspan> 출력</text><text x="80" y="224">끝</text>
+ <text x="140" y="146" font-size="9">아니요</text><text x="92" y="176" font-size="9">예</text>
+</svg></div>
+<div>
+<p>왼쪽 순서도에서 출력되는 $s$의 값을 구하시오.</p>
+<div class="sol"><div class="solt">풀이</div>
+<p>$s\leftarrow s+n$, $n\leftarrow n+2$를 실행한 뒤 $n>9$인지 판단한다.</p>
+<table class="tt" style="margin:1mm 0">
+<thead><tr><th>회</th><th>$s$</th><th>$n$</th><th>$n>9$?</th></tr></thead>
+<tbody><tr><td>1</td><td>1</td><td>3</td><td>아니요</td></tr><tr><td>2</td><td>4</td><td>5</td><td>아니요</td></tr><tr><td>3</td><td>9</td><td>7</td><td>아니요</td></tr><tr><td>4</td><td>16</td><td>9</td><td>아니요</td></tr><tr><td>5</td><td>25</td><td>11</td><td>예</td></tr></tbody></table>
+<p>따라서 출력되는 값은 $1+3+5+7+9=25$</p></div>
+</div></div>
+</div>
+
+<div class="check box"><div class="bt">확인 문제</div>
+<ol>
+<li>다음 순서로 실행되는 알고리즘에서 출력되는 $a$의 값을 구하시오.
+<p class="q2" style="margin-top:1mm">① $a\leftarrow2$, $n\leftarrow1$ &nbsp; ② $n$이 홀수이면 $a\leftarrow2a$, 짝수이면 $a\leftarrow a+3$ &nbsp; ③ $a>40$이면 $a$를 출력하고 끝낸다. 아니면 $n\leftarrow n+1$로 바꾸고 ②로 돌아간다.</p><div class="space" style="--s:10mm"></div></li>
+<li>지식 베이스에 규칙 'A이면 B이다', 'B이고 C이면 D이다', 'D이면 E이다'가 있다. 사실 A, C가 주어질 때 추론 엔진이 새로 얻는 사실을 모두 쓰시오.<div class="space" style="--s:8mm"></div></li>
+</ol></div>
+
+<div class="tbcheck box"><div class="bt">교과서 체크</div>
+<p>교과서 26쪽 그림은 '사용자 인터페이스'와 '지식 베이스' 아래의 설명이 서로 바뀌어 있는 것으로 보인다. 사용자와 소통하는 것이 사용자 인터페이스, 지식(규칙)을 담는 것이 지식 베이스이다.</p></div>
+</div>

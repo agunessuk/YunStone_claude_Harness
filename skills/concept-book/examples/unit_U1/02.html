@@ -1,0 +1,67 @@
+<meta kind="topic" num="02" title="퍼셉트론과 활성화함수" sub="가중합이 임곗값을 넘으면 1을 내보낸다" ref="교과서 16~19쪽">
+
+<div class="L">
+<h2 class="sh"><b>개념</b> 뉴런을 흉내 낸 퍼셉트론</h2>
+<p>뇌의 뉴런은 여러 신호를 받아, 받은 신호 세기의 합이 일정한 값을 넘을 때만 다음 뉴런으로 신호를 전달한다. 이 원리를 수학으로 흉내 낸 것이 <b>인공신경망</b>이고, 그 가장 작은 단위가 <b>퍼셉트론</b>이다.</p>
+<figure>
+<svg width="470" height="150" viewBox="0 0 470 150" font-family="Times New Roman" font-size="14">
+ <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>
+ <g fill="#fff" stroke="#111"><circle cx="40" cy="30" r="17"/><circle cx="40" cy="75" r="17"/><circle cx="40" cy="120" r="17"/></g>
+ <g font-style="italic" text-anchor="middle"><text x="40" y="35">x<tspan font-size="10" dy="3">1</tspan></text><text x="40" y="80">x<tspan font-size="10" dy="3">2</tspan></text><text x="40" y="125">x<tspan font-size="10" dy="3">3</tspan></text></g>
+ <g stroke="#111" marker-end="url(#a2)"><line x1="57" y1="33" x2="196" y2="70"/><line x1="57" y1="75" x2="194" y2="75"/><line x1="57" y1="117" x2="196" y2="80"/></g>
+ <g font-style="italic" font-size="13"><text x="112" y="40">w<tspan font-size="9" dy="3">1</tspan></text><text x="112" y="70">w<tspan font-size="9" dy="3">2</tspan></text><text x="112" y="120">w<tspan font-size="9" dy="3">3</tspan></text></g>
+ <rect x="198" y="45" width="120" height="60" rx="30" fill="#fff176" stroke="#111"/>
+ <text x="258" y="70" text-anchor="middle" font-size="12" font-family="Apple SD Gothic Neo">가중합 <tspan font-family="Times New Roman" font-style="italic">x</tspan></text>
+ <text x="258" y="90" text-anchor="middle" font-size="12" font-family="Apple SD Gothic Neo">활성화함수 <tspan font-family="Times New Roman" font-style="italic">f</tspan></text>
+ <line x1="318" y1="75" x2="388" y2="75" stroke="#111" marker-end="url(#a2)"/>
+ <text x="404" y="80" font-style="italic">y</text><text x="418" y="80" font-family="Apple SD Gothic Neo" font-size="11">(0 또는 1)</text>
+ <text x="40" y="148" text-anchor="middle" font-family="Apple SD Gothic Neo" font-size="10" fill="#555">입력 변수</text>
+ <text x="125" y="148" text-anchor="middle" font-family="Apple SD Gothic Neo" font-size="10" fill="#555">가중치</text>
+ <text x="404" y="100" font-family="Apple SD Gothic Neo" font-size="10" fill="#555">출력 변수</text>
+</svg>
+</figure>
+<p>입력 변수 $x_1, x_2, \cdots, x_n$에 각각 <b>가중치</b> $w_1, w_2, \cdots, w_n$을 곱하여 더한 값을 $x$라 하자. 가중치는 각 입력이 결과에 얼마나 중요한지를 조절한다. 퍼셉트론은 $x$가 정해진 값 $c$ 이상이면 1을, $c$보다 작으면 0을 출력한다. 이 $c$를 <b>임곗값</b>이라 하고, $x$를 출력 $y$로 바꾸는 함수를 <b>활성화함수</b>라 한다.</p>
+
+<h2 class="sh"><b>개념</b> 층을 쌓으면 딥러닝</h2>
+<p>퍼셉트론을 여러 층으로 연결할 수 있다. 자료를 받아 그대로 넘기는 <b>입력층</b>, 최종 결과를 내는 <b>출력층</b>, 그 사이에서 자료를 여러 번 처리하는 <b>은닉층</b>으로 나눈다. 여러 층으로 된 인공신경망으로 학습하는 방식을 <b>딥러닝</b>이라 한다.</p>
+
+<div class="keybox box"><div class="bt">핵심 정리</div>
+<p>가중합 &nbsp;$x=x_1w_1+x_2w_2+\cdots+x_nw_n$</p>
+<p>활성화함수(임곗값 $c$) &nbsp;$y=f(x)=\cases{0 & (x<c) \\ 1 & (x\ge c)}$</p>
+<ul>
+<li>은닉층이 없으면 <b>단층 퍼셉트론</b>, 은닉층이 1개 이상이면 <b>다층 퍼셉트론</b></li>
+</ul></div>
+</div>
+
+<div class="R">
+<div class="example box"><div class="bt">대표 예제</div>
+<p>세 입력 $x_1, x_2, x_3$의 가중치가 차례로 $2, -3, 4$이고 임곗값이 0인 퍼셉트론이 있다. 다음 입력에 대한 출력 $y$를 구하시오.</p>
+<p class="q2">(1) $(x_1, x_2, x_3)=(1, 1, 0)$ &emsp;&emsp; (2) $(x_1, x_2, x_3)=(1, 0, 1)$</p>
+<div class="sol"><div class="solt">풀이</div>
+<p>(1) $x=1\times2+1\times(-3)+0\times4=-1$ 이고 $-1<0$ 이므로 $y=0$</p>
+<p>(2) $x=1\times2+0\times(-3)+1\times4=6$ 이고 $6\ge0$ 이므로 $y=1$</p></div>
+</div>
+
+<div class="check box"><div class="bt">확인 문제</div>
+<ol>
+<li>활성화함수가 $f(x)=\cases{0 & (x<4) \\ 1 & (x\ge4)}$ 인 퍼셉트론에서 세 입력이 $(1, 1, 1)$, 가중치가 차례로 $3, -1, 2$일 때, 임곗값과 출력 $y$를 각각 구하시오.<div class="space" style="--s:10mm"></div></li>
+<li>세 입력 $(2, -1, 1)$의 가중치가 차례로 $1, 2, w$이고 임곗값이 3인 퍼셉트론의 출력이 1일 때, $w$의 최솟값을 구하시오.<div class="space" style="--s:10mm"></div></li>
+</ol></div>
+
+<div class="tbcheck box"><div class="bt">교과서 체크</div>
+<p>$f(x)$의 $x$는 입력 변수가 아니라 <em>가중치를 곱해 더한 값(가중합)</em>이다. 또 $x=c$이면 출력은 1이다. 등호는 1 쪽에 붙는다.</p></div>
+
+<div class="more box"><div class="bt">더 알아보기</div>
+<p><b>대표적인 활성화함수</b> &nbsp;층을 깊게 쌓는 의미가 있으려면 활성화함수는 직선이 아닌 함수여야 한다.</p>
+<figure style="margin:1mm 0 0">
+<svg width="520" height="92" viewBox="0 0 520 92" font-family="Apple SD Gothic Neo" font-size="10" fill="none">
+ <g stroke="#999"><line x1="10" y1="70" x2="150" y2="70"/><line x1="80" y1="8" x2="80" y2="80"/><line x1="190" y1="70" x2="330" y2="70"/><line x1="260" y1="8" x2="260" y2="80"/><line x1="370" y1="70" x2="510" y2="70"/><line x1="440" y1="8" x2="440" y2="80"/></g>
+ <g stroke="#111" stroke-width="2"><path d="M10 70 H80"/><path d="M80 30 H150"/><path d="M190 70 H260 L300 30 L322 8"/>
+ <path d="M370 69 C 410 68, 425 62, 440 50 S 470 31, 510 30"/></g>
+ <circle cx="80" cy="70" r="2.5" fill="#fff" stroke="#111"/><circle cx="80" cy="30" r="2.5" fill="#111"/>
+ <g stroke="#bbb" stroke-dasharray="2 2"><line x1="80" y1="30" x2="150" y2="30"/><line x1="440" y1="30" x2="510" y2="30"/></g>
+ <g fill="#111"><text x="84" y="27">1</text><text x="444" y="27">1</text><text x="436" y="48" text-anchor="end">0.5</text>
+ <text x="80" y="91" text-anchor="middle">계단 함수</text><text x="260" y="91" text-anchor="middle">렐루(ReLU) 함수</text><text x="440" y="91" text-anchor="middle">시그모이드 함수</text></g>
+</svg></figure>
+<p>계단 함수는 0 또는 1, 시그모이드 함수 $f(x)=\frac{1}{1+e^{-x}}$ 는 0과 1 사이의 값을 낸다. 렐루 함수는 $x\ge0$일 때 $x$를 그대로 내므로 출력에 상한이 없다.</p></div>
+</div>

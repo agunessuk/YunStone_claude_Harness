@@ -1,0 +1,68 @@
+<meta kind="topic" num="05" title="XOR의 한계와 다층 퍼셉트론" sub="직선 하나로 나눌 수 없으면 층을 하나 더" ref="교과서 23~25쪽">
+
+<div class="L">
+<h2 class="sh"><b>개념</b> 퍼셉트론 하나는 직선 하나로 나눈다</h2>
+<p>두 입력 퍼셉트론의 출력은 $w_1x_1+w_2x_2\ge c$인지 아닌지로 정해진다. 따라서 좌표평면에서 직선 $w_1x_1+w_2x_2=c$를 경계로 출력 1인 점과 출력 0인 점이 나뉜다. OR과 AND는 직선 하나로 나눌 수 있지만, <em>XOR은 직선 하나로 나눌 수 없다</em>.</p>
+<figure>
+<svg width="520" height="132" viewBox="0 0 520 132" font-family="Times New Roman" font-size="11">
+ <g id="ax"><line x1="20" y1="100" x2="140" y2="100" stroke="#999"/><line x1="30" y1="110" x2="30" y2="6" stroke="#999"/></g>
+ <use href="#ax" x="180"/><use href="#ax" x="360"/>
+ <!-- 점 좌표: (0,0)=(40,90) (1,0)=(110,90) (0,1)=(40,25) (1,1)=(110,25) -->
+ <g stroke="#111" stroke-width="1.4" fill="none">
+  <line x1="20" y1="39" x2="96" y2="110"/>
+  <line x1="235" y1="6" x2="315" y2="81"/>
+ </g>
+ <g stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"><line x1="380" y1="39" x2="456" y2="110"/><line x1="415" y1="6" x2="495" y2="81"/></g>
+ <g stroke="#111"><circle cx="40" cy="90" r="5" fill="#fff"/><circle cx="110" cy="90" r="5" fill="#111"/><circle cx="40" cy="25" r="5" fill="#111"/><circle cx="110" cy="25" r="5" fill="#111"/>
+ <circle cx="220" cy="90" r="5" fill="#fff"/><circle cx="290" cy="90" r="5" fill="#fff"/><circle cx="220" cy="25" r="5" fill="#fff"/><circle cx="290" cy="25" r="5" fill="#111"/>
+ <circle cx="400" cy="90" r="5" fill="#fff"/><circle cx="470" cy="90" r="5" fill="#111"/><circle cx="400" cy="25" r="5" fill="#111"/><circle cx="470" cy="25" r="5" fill="#fff"/></g>
+ <g font-family="Apple SD Gothic Neo" font-size="11" text-anchor="middle"><text x="80" y="126">(a) OR</text><text x="260" y="126">(b) AND</text><text x="440" y="126">(c) XOR — 직선 두 개 필요</text></g>
+ <g font-style="italic"><text x="132" y="112">x<tspan font-size="8" dy="2">1</tspan></text><text x="14" y="12">x<tspan font-size="8" dy="2">2</tspan></text></g>
+</svg>
+<figcaption>● 출력 1 &nbsp; ○ 출력 0 &nbsp;(점의 좌표는 $(x_1, x_2)$)</figcaption></figure>
+<p>1969년 민스키와 페퍼트는 단층 퍼셉트론이 XOR 같은 간단한 문제도 풀 수 없다는 한계를 지적하였다.</p>
+
+<h2 class="sh"><b>개념</b> 은닉층을 넣으면 XOR도 된다</h2>
+<p>XOR은 '하나라도 1(OR)이면서 둘 다 1(AND)은 아닌 것'이다. 그래서 은닉층에 OR 역할의 $z_1$, AND 역할의 $z_2$를 두면 만들 수 있다. 아래는 모든 노드의 임곗값이 2인 예이다.</p>
+<div class="cols">
+<svg width="250" height="118" viewBox="0 0 250 118" font-family="Times New Roman" font-size="13">
+ <g stroke="#111" fill="#fff"><circle cx="22" cy="28" r="14"/><circle cx="22" cy="90" r="14"/><circle cx="125" cy="28" r="14"/><circle cx="125" cy="90" r="14"/><circle cx="225" cy="59" r="14" fill="#fff176"/></g>
+ <g stroke="#111"><line x1="36" y1="28" x2="111" y2="28"/><line x1="36" y1="90" x2="111" y2="90"/><line x1="35" y1="34" x2="112" y2="84"/><line x1="35" y1="84" x2="112" y2="34"/><line x1="139" y1="32" x2="211" y2="55"/><line x1="139" y1="86" x2="211" y2="63"/></g>
+ <g font-style="italic" text-anchor="middle"><text x="22" y="33">x<tspan font-size="9" dy="2">1</tspan></text><text x="22" y="95">x<tspan font-size="9" dy="2">2</tspan></text><text x="125" y="33">z<tspan font-size="9" dy="2">1</tspan></text><text x="125" y="95">z<tspan font-size="9" dy="2">2</tspan></text><text x="225" y="64">y</text></g>
+ <g font-size="11"><text x="66" y="22">2</text><text x="66" y="104">1</text><text x="52" y="48">1</text><text x="52" y="76">2</text><text x="170" y="35">2</text><text x="164" y="92">−2</text></g>
+</svg>
+<table class="tt" style="margin:0">
+<thead><tr><th>$x_1$</th><th>$x_2$</th><th>$z_1$</th><th>$z_2$</th><th class="y">$y$</th></tr></thead>
+<tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="y">0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td class="y">1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td class="y">1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td class="y">0</td></tr></tbody></table>
+</div>
+<p class="note" style="margin-top:1.5mm">$z_1=f(2x_1+2x_2)$, $z_2=f(x_1+x_2)$, $y=f(2z_1-2z_2)$</p>
+
+<div class="keybox box"><div class="bt">핵심 정리</div>
+<ul>
+<li>단층 퍼셉트론은 직선 하나로 나눈다 → OR, AND는 되고 <b>XOR은 안 된다</b>.</li>
+<li>은닉층이 있는 <b>다층 퍼셉트론</b>은 XOR도 만들 수 있다.</li>
+<li>다층 퍼셉트론의 가중치는 <b>오류 역전파 알고리즘</b>(1986)으로 학습한다. 전체 오차가 가장 작아지도록 가중치를 고치는 방법이다.</li>
+</ul></div>
+</div>
+
+<div class="R">
+<div class="example box"><div class="bt">대표 예제</div>
+<p>모든 노드의 임곗값이 2이고 $z_1=f(x_1+x_2)$, $z_2=f(2x_1+2x_2)$, $y=f(-2z_1+2z_2)$인 다층 퍼셉트론이 있다.</p>
+<p class="q2">(1) 입력이 0 또는 1일 때 $z_1, z_2, y$를 구하고, 이 퍼셉트론이 어떤 연산인지 쓰시오.<br>(2) 입력 $(x_1, x_2)=(3, -1)$에 대한 출력 $y$를 구하시오.</p>
+<div class="sol"><div class="solt">풀이</div>
+<p>(1) 입력 00, 01, 10, 11에 대하여 $z_1$은 0, 0, 0, 1 (AND), $z_2$는 0, 1, 1, 1 (OR)이다. $-2z_1+2z_2$는 0, 2, 2, 0이므로 $y$는 0, 1, 1, 0 → <b>XOR</b></p>
+<p>(2) $x_1+x_2=2\ge2$이므로 $z_1=1$, $2x_1+2x_2=4\ge2$이므로 $z_2=1$, $-2+2=0<2$이므로 $y=0$</p></div>
+</div>
+
+<div class="check box"><div class="bt">확인 문제</div>
+<ol>
+<li>모든 노드의 임곗값이 3이고 $z_1=f(3x_1+x_2)$, $z_2=f(x_1+3x_2)$, $y=f(3z_1-z_2)$인 다층 퍼셉트론에서 입력 $(1, 0)$과 $(0, 1)$에 대한 출력 $y$를 각각 구하시오.<div class="space" style="--s:12mm"></div></li>
+<li><span class="tag">서술형</span> 단층 퍼셉트론으로 XOR을 만들 수 없는 이유를 좌표평면을 이용하여 설명하시오.<div class="space" style="--s:13mm"></div></li>
+</ol></div>
+
+<div class="tbcheck box"><div class="bt">교과서 체크</div>
+<p>교과서는 가중치를 $w_{11}, w_{12}$처럼 두 첨자로 쓴다. <b>앞 첨자는 도착하는 노드, 뒤 첨자는 출발하는 입력의 번호</b>이다. 또 교과서 24쪽 확인하기 5는 XOR 바로 뒤에 있지만, 계산하면 네 입력 모두 출력이 0이므로 XOR이 아니다.</p></div>
+
+<div class="more box"><div class="bt">더 알아보기</div>
+<p><b>인공지능의 걸음</b> &nbsp;1950 튜링 테스트 제안 → 1956 다트머스 회의('인공지능' 탄생) → 1957 퍼셉트론 → 1969 단층 퍼셉트론의 한계 지적 → 1980년대 전문가 시스템 → 1986 오류 역전파 → 2006 딥러닝 → 2016 알파고 → 2022 ChatGPT</p></div>
+</div>

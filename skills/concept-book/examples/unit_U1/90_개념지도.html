@@ -1,0 +1,53 @@
+<meta kind="free" foot="Ⅰ 인공지능과 빅데이터">
+<div class="P">
+<div class="ptitle"><span>개념 지도</span></div>
+<style>
+.cmap{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm}
+.cmap h3{font-size:9.5pt;margin-bottom:2mm;padding-bottom:1mm;border-bottom:1.5px solid #111}
+.cn{border:1px solid #111;padding:1.6mm 3mm;font-size:8.8pt;line-height:1.45}
+.cn b{display:block;font-size:9.3pt}
+.cn.k{background:#fff176}
+.ar{text-align:center;font-size:10pt;line-height:1;padding:.8mm 0;color:#111}
+.ar small{font-size:7.5pt;color:#666;margin-left:1.5mm}
+.nest{margin-top:6mm;border:1.5px solid #111;padding:2.5mm 3mm 3mm;font-size:9pt}
+.nest .nest{margin-top:2mm;border-width:1px}
+.terms{margin-top:6mm;columns:3;font-size:8.8pt;column-gap:6mm}
+.terms div{break-inside:avoid;margin-bottom:1.2mm}
+.terms div::before{content:"□ ";}
+</style>
+<div class="cmap">
+<div>
+<h3>수학으로 만드는 인공신경망</h3>
+<div class="cn"><b>명제와 진릿값</b>참 1, 거짓 0 <span class="note">(03)</span></div>
+<div class="ar">↓</div>
+<div class="cn"><b>논리 연산</b>NOT, OR, AND, XOR · 진리표 <span class="note">(03)</span></div>
+<div class="ar">↓</div>
+<div class="cn k"><b>퍼셉트론</b>가중합 $x=\sum x_iw_i$, 임곗값 $c$, 활성화함수 <span class="note">(02)</span></div>
+<div class="ar">↓<small>임곗값 조절</small></div>
+<div class="cn"><b>OR, AND 구현</b>(0이어야 할 최댓값) $<c\le$ (1이어야 할 최솟값) <span class="note">(04)</span></div>
+<div class="ar">↓<small>직선 하나로는 한계</small></div>
+<div class="cn"><b>XOR은 단층으로 불가</b>좌표평면에서 직선 하나로 나눌 수 없음 <span class="note">(05)</span></div>
+<div class="ar">↓<small>은닉층 추가</small></div>
+<div class="cn k"><b>다층 퍼셉트론 → 딥러닝</b>오류 역전파로 가중치 학습 <span class="note">(05)</span></div>
+</div>
+<div>
+<h3>데이터로 배우는 인공지능</h3>
+<div class="cn"><b>데이터</b>정형(연속형·범주형) / 비정형 <span class="note">(07)</span></div>
+<div class="ar">↓</div>
+<div class="cn"><b>빅데이터</b>5V: 규모·속도·다양성·정확성·가치 <span class="note">(07)</span></div>
+<div class="ar">↓<small>학습</small></div>
+<div class="cn k"><b>기계학습</b>지도(정답 O) · 비지도(정답 X) · 강화(보상) <span class="note">(01)</span></div>
+<div class="ar">↓</div>
+<div class="cn"><b>규칙 기반 추론과 알고리즘</b>전문가 시스템, 순서도 <span class="note">(06)</span></div>
+<div class="ar">↓<small>주의할 점</small></div>
+<div class="cn"><b>데이터 편향성</b>치우친 데이터 → 치우친 판단 → 정제 <span class="note">(07)</span></div>
+<div class="nest"><b>인공지능</b><div class="nest"><b>기계학습</b><div class="nest"><b>딥러닝</b></div></div></div>
+</div>
+</div>
+<div class="terms">
+<div>인공지능</div><div>기계학습</div><div>지도학습</div><div>비지도학습</div><div>강화 학습</div><div>훈련 데이터</div><div>레이블링</div>
+<div>인공신경망</div><div>퍼셉트론</div><div>가중치</div><div>임곗값</div><div>활성화함수</div><div>은닉층</div><div>다층 퍼셉트론</div>
+<div>딥러닝</div><div>진리표</div><div>배타적 논리합</div><div>오류 역전파</div><div>전문가 시스템</div><div>알고리즘</div><div>순서도</div>
+<div>정형 데이터</div><div>비정형 데이터</div><div>빅데이터 5V</div><div>데이터 편향성</div>
+</div>
+</div>

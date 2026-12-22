@@ -1,0 +1,125 @@
+<meta kind="topic" num="06" title="탐색: 순차 탐색과 이진 탐색" sub="처음부터 차례대로, 또는 가운데를 보고 절반씩" ref="교과서 102~105, 107쪽">
+
+<div class="L">
+<h2 class="sh"><b>개념</b> 탐색과 순차 탐색</h2>
+<p>여러 개의 데이터 중에서 원하는 데이터를 찾는 과정을 <b>탐색</b>이라 한다. <b>순차 탐색</b>은 나열된 데이터를 처음부터 차례대로 비교하며 원하는 데이터를 찾는 가장 단순한 방법이다. 데이터가 정렬되어 있지 않아도 쓸 수 있고 적은 양의 데이터에 유리하지만, 찾는 데이터가 뒤쪽에 있거나 데이터가 많으면 오래 걸린다. 데이터가 $n$개이면 최대 $n$번 비교한다.</p>
+
+<h2 class="sh"><b>개념</b> 가운데를 보고 절반씩 줄이는 이진 탐색</h2>
+<p><b>이진 탐색</b>은 나열된 데이터의 중앙에 있는 데이터를 기준으로, 찾는 데이터가 왼쪽에 있는지 오른쪽에 있는지 판단하면서 탐색하는 방법이다. <em>탐색하기 전에 데이터를 반드시 정렬해야</em> 한다.</p>
+<ul>
+<li>L: 탐색할 데이터의 가장 왼쪽 위치, R: 가장 오른쪽 위치, M: 가운데 위치 &nbsp;$M=\frac{L+R}{2}$ (소수점 이하는 버림)</li>
+<li>찾는 값이 M의 값보다 크면 오른쪽(L = M + 1), 작으면 왼쪽(R = M − 1)을 탐색하고, 같으면 탐색을 끝낸다.</li>
+</ul>
+<p>다음은 정렬된 9개의 데이터에서 35를 이진 탐색으로 찾는 과정이다. (위의 작은 수는 위치)</p>
+<figure style="margin:1.5mm 0 1.5mm">
+<svg width="560" height="156" viewBox="0 0 560 156" font-family="Apple SD Gothic Neo" font-size="10">
+<g fill="#999" font-size="8.5" text-anchor="middle"><text x="57" y="9">1</text><text x="91" y="9">2</text><text x="125" y="9">3</text><text x="159" y="9">4</text><text x="193" y="9">5</text><text x="227" y="9">6</text><text x="261" y="9">7</text><text x="295" y="9">8</text><text x="329" y="9">9</text></g>
+<text x="0" y="29" font-weight="700">단계 1</text>
+<rect x="40" y="14" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="57" y="30" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">3</text>
+<rect x="74" y="14" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="91" y="30" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">8</text>
+<rect x="108" y="14" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="125" y="30" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">12</text>
+<rect x="142" y="14" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="159" y="30" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">17</text>
+<rect x="176" y="14" width="34" height="22" fill="#fff176" stroke="#999"/>
+<text x="193" y="30" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">21</text>
+<rect x="210" y="14" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="227" y="30" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">26</text>
+<rect x="244" y="14" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="261" y="30" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">30</text>
+<rect x="278" y="14" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="295" y="30" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">35</text>
+<rect x="312" y="14" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="329" y="30" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">41</text>
+<text x="57" y="48" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="11">L</text>
+<text x="193" y="48" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="11">M</text>
+<text x="329" y="48" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="11">R</text>
+<text x="360" y="29" fill="#111">35 &gt; 21 → 오른쪽을 탐색 (L = 6)</text>
+<text x="0" y="81" font-weight="700">단계 2</text>
+<rect x="40" y="66" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="57" y="82" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">3</text>
+<rect x="74" y="66" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="91" y="82" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">8</text>
+<rect x="108" y="66" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="125" y="82" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">12</text>
+<rect x="142" y="66" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="159" y="82" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">17</text>
+<rect x="176" y="66" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="193" y="82" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">21</text>
+<rect x="210" y="66" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="227" y="82" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">26</text>
+<rect x="244" y="66" width="34" height="22" fill="#fff176" stroke="#999"/>
+<text x="261" y="82" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">30</text>
+<rect x="278" y="66" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="295" y="82" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">35</text>
+<rect x="312" y="66" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="329" y="82" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">41</text>
+<text x="227" y="100" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="11">L</text>
+<text x="261" y="100" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="11">M</text>
+<text x="329" y="100" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="11">R</text>
+<text x="360" y="81" fill="#111">35 &gt; 30 → 오른쪽을 탐색 (L = 8)</text>
+<text x="0" y="133" font-weight="700">단계 3</text>
+<rect x="40" y="118" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="57" y="134" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">3</text>
+<rect x="74" y="118" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="91" y="134" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">8</text>
+<rect x="108" y="118" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="125" y="134" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">12</text>
+<rect x="142" y="118" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="159" y="134" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">17</text>
+<rect x="176" y="118" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="193" y="134" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">21</text>
+<rect x="210" y="118" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="227" y="134" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">26</text>
+<rect x="244" y="118" width="34" height="22" fill="#eee" stroke="#999"/>
+<text x="261" y="134" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#aaa">30</text>
+<rect x="278" y="118" width="34" height="22" fill="#fff176" stroke="#999"/>
+<text x="295" y="134" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">35</text>
+<rect x="312" y="118" width="34" height="22" fill="#fff" stroke="#999"/>
+<text x="329" y="134" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#111">41</text>
+<text x="295" y="152" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="11">L, M</text>
+<text x="329" y="152" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="11">R</text>
+<text x="360" y="133" fill="#111">35 = 35 → 탐색 종료</text>
+</svg>
+</figure>
+<p>이진 탐색은 3번 만에 35를 찾았다. 순차 탐색이라면 8번 비교해야 한다.</p>
+
+<div class="keybox box"><div class="bt">핵심 정리</div>
+<table class="tt" style="margin:0 auto;width:100%">
+<thead><tr><th>구분</th><th>순차 탐색</th><th>이진 탐색</th></tr></thead>
+<tbody>
+<tr><td>방법</td><td>처음부터 차례대로 비교</td><td>가운데 값과 비교하여 범위를 절반씩 줄임</td></tr>
+<tr><td>정렬</td><td>필요 없음</td><td><b>반드시 정렬</b>해야 함</td></tr>
+<tr><td>최대 비교 횟수</td><td>$n$번</td><td>7개 → 3번, 15개 → 4번, 31개 → 5번</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="R">
+<div class="example box"><div class="bt">대표 예제</div>
+<p>오름차순으로 정렬된 데이터 $[5, 9, 14, 18, 23, 27, 31, 38, 44, 52]$에서 44를 이진 탐색으로 찾는 과정을 L, R, M의 위치로 나타내고, 순차 탐색과 비교 횟수를 비교하시오. (위치는 1부터 센다.)</p>
+<div class="sol"><div class="solt">풀이</div>
+<table class="tt" style="margin:1mm 0 1.5mm">
+<thead><tr><th>단계</th><th>L</th><th>R</th><th>M</th><th>M의 값</th><th>판단</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>10</td><td>$\frac{1+10}{2}=5.5$ → 5</td><td>23</td><td>44 &gt; 23 → L = 6</td></tr>
+<tr><td>2</td><td>6</td><td>10</td><td>$\frac{6+10}{2}=8$</td><td>38</td><td>44 &gt; 38 → L = 9</td></tr>
+<tr><td>3</td><td>9</td><td>10</td><td>$\frac{9+10}{2}=9.5$ → 9</td><td class="y">44</td><td class="y">찾음, 종료</td></tr>
+</tbody></table>
+<p>이진 탐색은 <b>3번</b>, 순차 탐색은 44가 9번째에 있으므로 <b>9번</b> 비교한다.</p></div>
+</div>
+
+<div class="check box"><div class="bt">확인 문제</div>
+<ol>
+<li>대표 예제의 데이터에서 이진 탐색을 할 때, (1) 1번 만에 찾는 값과 (2) 찾을 때까지 가장 많이 비교해야 하는 값을 모두 쓰시오.<div class="space" style="--s:12mm"></div></li>
+<li>오름차순으로 정렬된 데이터가 15개일 때, 순차 탐색과 이진 탐색에서 하나의 데이터를 찾는 데 필요한 최대 비교 횟수를 각각 구하시오.<div class="space" style="--s:10mm"></div></li>
+<li>데이터 $[12, 5, 30, 8, 21]$에서 21을 찾으려고 한다. 이진 탐색을 바로 쓸 수 없는 이유를 쓰고, 순차 탐색으로는 몇 번 만에 찾는지 구하시오.<div class="space" style="--s:10mm"></div></li>
+</ol></div>
+
+<div class="tbcheck box"><div class="bt">교과서 체크</div>
+<p>교과서 107쪽 선택 활동 2의 3번 표는 머리 칸에 '정렬 방식'이라고 적혀 있지만, 열이 순차 탐색과 이진 탐색이므로 <b>'탐색 방식'</b>으로 읽자.</p></div>
+
+<div class="more box"><div class="bt">더 알아보기</div>
+<p><b>업다운 게임</b> &nbsp;1부터 100까지의 수 중 친구가 정한 수를 맞히는 게임에서 매번 남은 범위의 가운데 수를 부르면, 이진 탐색처럼 범위가 절반씩 줄어들어 최대 7번 안에 맞힐 수 있다.</p></div>
+</div>

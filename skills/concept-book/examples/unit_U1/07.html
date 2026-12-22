@@ -1,0 +1,57 @@
+<meta kind="topic" num="07" title="빅데이터와 데이터 편향" sub="데이터의 양과 질이 인공지능의 판단을 정한다" ref="교과서 33~41쪽">
+
+<div class="L">
+<h2 class="sh"><b>개념</b> 정형 데이터와 비정형 데이터</h2>
+<p><b>데이터</b>는 관찰이나 측정으로 얻은, 가공되지 않은 정보이다. 형태에 따라 다음과 같이 나눈다.</p>
+<table class="tt left">
+<thead><tr><th colspan="2">종류</th><th>뜻</th><th>예</th></tr></thead>
+<tbody>
+<tr><td rowspan="2"><b>정형</b></td><td>연속형</td><td rowspan="2">정해진 형식(표)에 맞추어 정리한 자료</td><td>키, 몸무게 → 평균·표준편차</td></tr>
+<tr><td>범주형</td><td>성별, 혈액형, 거주 지역</td></tr>
+<tr><td colspan="2"><b>비정형</b></td><td>일정한 형식이 없는 자료 (전체의 약 80 % 이상)</td><td>사진, 영상, 음성, SNS 글</td></tr>
+</tbody></table>
+<p>컴퓨터가 비정형 데이터를 처리하려면 수로 바꾸어 정형 데이터로 가공해야 한다. 글은 벡터로(Ⅱ단원), 이미지는 행렬로(Ⅲ단원) 바꾼다.</p>
+
+<h2 class="sh"><b>개념</b> 빅데이터와 5V</h2>
+<p><b>빅데이터</b>는 컴퓨터와 여러 장치로 만들어지고 저장되는 방대한 정보이다. 빅데이터의 특징은 다음 다섯 가지(5V)로 정리한다.</p>
+<table class="tt">
+<thead><tr><th>규모</th><th>속도</th><th>다양성</th><th>정확성</th><th>가치</th></tr></thead>
+<tbody><tr><td>Volume</td><td>Velocity</td><td>Variety</td><td>Veracity</td><td>Value</td></tr>
+<tr><td style="font-size:8pt">양이 매우 많다</td><td style="font-size:8pt">빠르게 생긴다</td><td style="font-size:8pt">형식이 다양하다</td><td style="font-size:8pt">믿을 수 있다</td><td style="font-size:8pt">쓸모를 만든다</td></tr></tbody></table>
+<p>인공지능은 빅데이터로 학습하여 정확해지고, 빅데이터는 인공지능 덕분에 더 잘 분석된다. 둘은 <b>서로 보완하는 관계</b>이다.</p>
+
+<h2 class="sh"><b>개념</b> 데이터 편향성</h2>
+<p>한쪽으로 치우친 데이터를 학습하면 인공지능의 판단도 치우치거나 왜곡된다. 이를 <b>데이터 편향성</b>이라 한다. 예를 들어 흰 백조 사진만 학습한 인공지능은 검은 백조를 백조로 알아보지 못한다. 특정 집단에 불리했던 과거 채용 기록을 학습한 인공지능은 그 차별을 그대로 따라 한다. 그래서 데이터를 <b>정제</b>하여 편향을 줄여야 한다.</p>
+
+<div class="keybox box"><div class="bt">핵심 정리</div>
+<ul>
+<li>정형(연속형·범주형) / 비정형 — 혈액형처럼 글자로 된 것도 표로 정리되면 정형(범주형)이다.</li>
+<li>빅데이터의 5V: 규모, 속도, 다양성, 정확성, 가치</li>
+<li>데이터 편향성: 치우친 데이터 → 치우친 판단 → 데이터 정제로 줄인다.</li>
+</ul></div>
+</div>
+
+<div class="R">
+<div class="example box"><div class="bt">대표 예제</div>
+<p>학생 5명의 키가 각각 160, 165, 170, 175, 180(cm)일 때, 키의 평균과 표준편차를 구하시오.</p>
+<div class="sol"><div class="solt">풀이</div>
+<p>평균은 $\frac{160+165+170+175+180}{5}=170$ (cm)</p>
+<p>편차는 $-10, -5, 0, 5, 10$이므로 분산은 $\frac{100+25+0+25+100}{5}=50$</p>
+<p>표준편차는 $\sqrt{50}=5\sqrt{2}$ (cm)</p></div>
+</div>
+
+<div class="check box"><div class="bt">확인 문제</div>
+<ol>
+<li>다음 중 정형 데이터를 모두 고르시오.
+<div class="choices"><span>ㄱ. 학생 출결표</span><span>ㄴ. 수업 녹화 영상</span><span>ㄷ. 상품 후기 글</span><span>ㄹ. 혈액형 조사표</span><span>ㅁ. CCTV 이미지</span></div><div class="space" style="--s:6mm"></div></li>
+<li>빅데이터의 특징 중 다음 설명에 해당하는 것을 쓰시오.
+<p class="q2" style="margin-top:1mm">(1) 1초에도 수많은 게시글과 거래 기록이 새로 만들어진다.<br>(2) 숫자뿐 아니라 글, 사진, 영상 등 형태가 여러 가지이다.</p><div class="space" style="--s:6mm"></div></li>
+<li><span class="tag">서술형</span> 고양이 사진을 구별하는 인공지능을 흰 고양이 사진만으로 학습시켰을 때 생길 수 있는 문제와, 이를 줄이는 방법을 쓰시오.<div class="space" style="--s:13mm"></div></li>
+</ol></div>
+
+<div class="tbcheck box"><div class="bt">교과서 체크</div>
+<p>교과서 34쪽은 표준편차를 구할 때 편차 제곱의 합을 <b>자료의 개수 $n$으로</b> 나눈다(평균 176 cm, 표준편차 $\sqrt{42}$ cm 예시). 이 책도 같은 방법을 쓴다.</p></div>
+
+<div class="more box"><div class="bt">더 알아보기</div>
+<p><b>데이터의 단위</b> &nbsp;KB($10^3$ 바이트) → MB($10^6$) → GB($10^9$) → TB($10^{12}$) → PB($10^{15}$) → EB($10^{18}$) → ZB($10^{21}$). 단위가 하나 올라갈 때마다 1000배가 된다.</p></div>
+</div>

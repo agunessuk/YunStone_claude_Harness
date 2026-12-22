@@ -1,0 +1,60 @@
+<meta kind="topic" num="04" title="단어가방 모형과 빈도수 벡터" sub="단어를 가방에 넣고, 몇 번 나왔는지 센다" ref="교과서 51~55쪽">
+
+<div class="L">
+<h2 class="sh"><b>개념</b> 횟수까지 담는 단어가방 모형</h2>
+<p>집합이나 0과 1로 이루어진 벡터로는 단어가 텍스트에 들어 있는지만 알 수 있고, <em>몇 번 쓰였는지</em>는 알 수 없다. 그런데 여러 번 쓰인 단어는 중요할 가능성이 높다. 그래서 불용어를 제거하고 남은 단어를 하나의 가방에 넣은 다음, 가방 속 단어별 빈도수를 세어 벡터의 성분으로 나타낸다. 이를 <b>단어가방 모형</b>이라 하고, 단어별 빈도수를 성분으로 하는 벡터를 <b>빈도수 벡터</b>라 한다.</p>
+<figure>
+<svg width="560" height="132" viewBox="0 0 560 132" font-family="Apple SD Gothic Neo" font-size="11">
+ <defs><marker id="m04a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>
+ <rect x="0" y="34" width="150" height="56" fill="#f6f6f6"/>
+ <text x="75" y="57" text-anchor="middle">봄에는 꽃이 핀다.</text><text x="75" y="75" text-anchor="middle">꽃을 보면 봄이 온다.</text>
+ <line x1="156" y1="62" x2="186" y2="62" stroke="#111" marker-end="url(#m04a)"/>
+ <path d="M200 38 Q196 120 236 122 H304 Q344 120 340 38 Z" fill="#fff" stroke="#111" stroke-width="1.3"/>
+ <path d="M226 38 Q226 18 270 18 Q314 18 314 38" fill="none" stroke="#111" stroke-width="1.3"/>
+ <g text-anchor="middle" font-size="10.5"><text x="236" y="60">봄</text><text x="292" y="56">꽃</text><text x="262" y="78">피다</text><text x="306" y="84">봄</text><text x="230" y="96">꽃</text><text x="268" y="106">보다</text><text x="312" y="106">오다</text></g>
+ <line x1="350" y1="62" x2="380" y2="62" stroke="#111" marker-end="url(#m04a)"/>
+ <g font-size="10.5" text-anchor="middle"><text x="408" y="40">봄</text><text x="438" y="40">꽃</text><text x="468" y="40">피다</text><text x="498" y="40">보다</text><text x="528" y="40">오다</text></g>
+ <line x1="392" y1="46" x2="544" y2="46" stroke="#111"/>
+ <g font-family="Times New Roman" font-size="14" text-anchor="middle"><text x="408" y="64">2</text><text x="438" y="64">2</text><text x="468" y="64">1</text><text x="498" y="64">1</text><text x="528" y="64">1</text></g>
+ <rect x="392" y="80" width="152" height="24" fill="#fff176" stroke="#111"/>
+ <text x="468" y="97" text-anchor="middle" font-family="Times New Roman" font-size="14">(2, 2, 1, 1, 1)</text>
+ <g font-size="9.5" fill="#555" text-anchor="middle"><text x="75" y="110">불용어: 에는, 이, 을</text><text x="270" y="132">기본형 단어를 가방에 넣는다</text><text x="468" y="124">빈도수 벡터</text></g>
+</svg>
+</figure>
+
+<h2 class="sh"><b>개념</b> 빈도수 벡터를 만드는 세 단계</h2>
+<p class="q2"><b>1단계</b> 불용어를 제거하고 남은 단어를 집합으로 나타낸다.<br><b>2단계</b> 남은 단어가 텍스트에 등장한 횟수를 각각 구한다.<br><b>3단계</b> 구한 횟수를 전체집합 $U$의 단어 순서대로 나열하여 벡터로 나타낸다.</p>
+<p>빈도수 벡터에서 <b>가장 큰 성분에 대응하는 단어</b>는 그 텍스트에서 가장 자주 쓰인 단어로, 텍스트의 <b>주제어</b>로 볼 수 있다. 여러 텍스트를 한꺼번에 볼 때는 각 빈도수 벡터의 <em>같은 자리의 성분끼리 더한</em> 전체 빈도수 벡터를 쓴다. 이처럼 빈도수 벡터는 자주 쓰인 단어나 주제어를 찾고, 문서를 분류하거나 비슷한 문서를 찾는 데 쓰인다.</p>
+
+<div class="keybox box"><div class="bt">핵심 정리</div>
+<ul>
+<li><b>단어집합</b>은 단어의 등장 여부를 0 또는 1로, <b>단어가방 모형</b>은 등장 횟수(빈도수)로 나타낸다.</li>
+<li>빈도수 벡터의 가장 큰 성분 → 가장 자주 쓰인 단어(주제어)</li>
+<li>단어가방 모형도 <b>단어의 순서는 고려하지 않는다</b>. '나는 너를 믿는다.'와 '너는 나를 믿는다.'는 빈도수 벡터가 같다.</li>
+</ul></div>
+</div>
+
+<div class="R">
+<div class="example box"><div class="bt">대표 예제</div>
+<p>다음은 두 과학 기사 A, B에서 불용어를 제거하고 남은 단어의 빈도수를 나타낸 표이다.</p>
+<table class="tt">
+<thead><tr><th></th><th>우주</th><th>로켓</th><th>발사</th><th>위성</th><th>궤도</th><th>연료</th></tr></thead>
+<tbody><tr><td>기사 A</td><td>2</td><td>3</td><td>2</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>기사 B</td><td>3</td><td>0</td><td>1</td><td>2</td><td>2</td><td>0</td></tr></tbody></table>
+<p class="q2">(1) 기사 A, B의 빈도수 벡터 $\vec a, \vec b$와 각 기사의 주제어를 구하시오.<br>(2) 두 기사를 합친 전체 빈도수 벡터 $\vec u$를 구하고, 두 기사 전체의 주제어를 구하시오.</p>
+<div class="sol"><div class="solt">풀이</div>
+<p>(1) $\vec a=(2, 3, 2, 0, 0, 1)$, $\vec b=(3, 0, 1, 2, 2, 0)$ &nbsp;가장 큰 성분은 A가 3(로켓), B가 3(우주)이므로 주제어는 A는 '로켓', B는 '우주'</p>
+<p>(2) 같은 자리의 성분끼리 더하면 $\vec u=(5, 3, 3, 2, 2, 1)$ &nbsp;가장 큰 성분이 5이므로 주제어는 '우주'</p></div>
+</div>
+
+<div class="check box"><div class="bt">확인 문제</div>
+<ol>
+<li>전체집합의 단어를 '책, 좋아지다, 읽다' 순서로 할 때, 다음 문장에서 밑줄 친 단어로 만든 빈도수 벡터를 구하시오.
+<p class="q2" style="margin:1mm 0 0"><u>책</u>을 <u>읽으면</u> <u>책</u>이 <u>좋아지고</u>, <u>책</u>이 <u>좋아지면</u> 또 <u>읽는다</u>.</p><div class="space" style="--s:6mm"></div></li>
+<li>단어를 '여행, 바다, 산, 사진' 순서로 하여 세 블로그 글 A, B, C의 빈도수 벡터를 구하였더니 $\vec a=(3, 2, 0, 1)$, $\vec b=(1, 0, 3, 2)$, $\vec c=(2, 1, 1, 2)$였다. 세 글 전체의 주제어를 구하시오.<div class="space" style="--s:9mm"></div></li>
+<li><span class="tag">서술형</span> 빈도수가 가장 높은 단어가 항상 그 텍스트에서 가장 중요한 단어라고 할 수 없는 이유를 예를 들어 설명하시오.<div class="space" style="--s:12mm"></div></li>
+</ol></div>
+
+<div class="more box"><div class="bt">더 알아보기</div>
+<p><b>단어 임베딩</b> &nbsp;원-핫 벡터나 빈도수 벡터는 단어 사이의 의미를 알기 어렵고, 긴 글을 나타내려면 차원이 아주 커진다. 단어의 의미를 벡터의 여러 차원에 나누어 담는 방법을 <b>단어 임베딩</b>이라 한다. 이렇게 만든 벡터에서는 '강아지'와 '멍멍이'처럼 뜻이 비슷한 단어가 가까운 곳에 놓인다. 대표적인 방법으로 워드투벡(Word2vec)이 있다.</p></div>
+</div>
