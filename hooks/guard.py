@@ -16,6 +16,7 @@ import time
 EDIT_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 SHELL_TOOLS = {"Bash", "PowerShell"}
 HOME = os.path.expanduser("~")
+IS_WIN = os.name == "nt"  # Mac·Linux는 /로 시작하면 절대 경로, Git Bash식 /c/ 변환은 Windows에서만
 HARNESS_DIR = os.path.join(HOME, ".claude", "hooks", "local-harness")
 LOG_PATH = os.path.join(HOME, ".claude", "local-harness-log", "events.jsonl")
 
@@ -87,7 +88,8 @@ def log(event):
 
 
 def norm(p):
-    return os.path.normcase(os.path.abspath(p)).replace("\\", "/")
+    # Mac 기본 파일 시스템도 대소문자를 구별하지 않으므로 어디서나 소문자로 비교한다
+    return os.path.normcase(os.path.abspath(p)).replace("\\", "/").lower()
 
 
 def find_root(start):
@@ -167,7 +169,7 @@ def check_edit(tool_input, root, cwd):
     rel = rel_to(root, path)
     if rel is None:
         return None
-    if rel.startswith(".claude/") and rel.split("/")[1] in ("protected.txt", "READONLY"):
+    if rel.lower().startswith(".claude/") and rel.split("/")[1].lower() in ("protected.txt", "readonly"):
         return ("ask", f"하네스 보호 설정 파일을 고치려 합니다: {rel}")
 
     for pat in read_patterns(os.path.join(root, ".claude", "protected.txt")):
@@ -449,6 +451,8 @@ def path_like(s):
     t = s.replace("\\", "/")
     if re.match(r"^([a-zA-Z]:/|/[a-zA-Z]/|~/|/tmp/|\./|\.\./)", t):
         return True
+    if not IS_WIN and re.match(r"^/[^/\s]+/", t):
+        return True  # Mac·Linux 절대 경로 (공백 든 폴더 이름 포함)
     if re.search(r"\s", t):
         return False
     return "/" in t or bool(re.search(r"\.[A-Za-z0-9]{1,6}$", t))
@@ -530,13 +534,14 @@ def resolve(p, cwd):
     p = p.replace("\\", "/")
     if p == "~" or p.startswith("~/"):
         p = HOME.replace("\\", "/") + p[1:]
-    m = re.match(r"^/([a-zA-Z])(/|$)", p)
+    m = re.match(r"^/([a-zA-Z])(/|$)", p) if IS_WIN else None
     if m:
         p = m.group(1) + ":/" + p[3:]
-    elif p == "/tmp" or p.startswith("/tmp/"):
+    elif IS_WIN and (p == "/tmp" or p.startswith("/tmp/")):
         import tempfile
         p = tempfile.gettempdir().replace("\\", "/") + p[4:]
-    if not re.match(r"^[a-zA-Z]:/", p) and cwd:
+    absolute = re.match(r"^[a-zA-Z]:/", p) if IS_WIN else p.startswith("/")
+    if not absolute and cwd:
         p = cwd.rstrip("/") + "/" + p
     return os.path.normpath(p).replace("\\", "/").lower()
 
@@ -656,6 +661,8 @@ def is_fragment(s):
         return True
     if re.match(r"^\.[A-Za-z0-9]{1,6}$", t) or re.match(r"^[\w-]*[_-]$", t):
         return True  # '.png' 같은 확장자, 'concept_' 같은 이름 앞부분
+    if not IS_WIN and re.match(r"^/[^/]+/.", t):
+        return False  # Mac·Linux 절대 경로 ('/a.json' 같은 한 단계 조각만 조각으로 본다)
     return t.startswith("/") and not re.match(r"^(/[a-zA-Z]/|/tmp/|/tmp$|/dev/)", t)
 
 
@@ -951,7 +958,7 @@ def is_temp_inside(abs_low):
     if not abs_low:
         return False
     return any(abs_low.startswith(t + "/") and len(abs_low) > len(t) + 1 for t in temp_dirs()
-               if re.match(r"^[a-z]:/", t))
+               if (re.match(r"^[a-z]:/", t) if IS_WIN else t.startswith("/")))
 
 
 def check_shell(command, root, cwd=None):
@@ -1006,7 +1013,8 @@ def check_shell(command, root, cwd=None):
         return ("ask", "코드가 폴더째 지우는데 지울 대상을 알 수 없습니다. 실행해도 되는지 확인이 필요합니다.")
     for raw, ab in f.rdeletes:
         # 통과 조건: 절대 경로로 적었고(변수는 풀어서), 임시 폴더 안이고, 지금 프로젝트 폴더 안은 아님
-        absolute = bool(re.match(r"^([a-zA-Z]:[\\/]|/[a-zA-Z]/|~/|/tmp/)", raw.strip("\"'")))
+        absolute = bool(re.match(r"^([a-zA-Z]:[\\/]|/[a-zA-Z]/|~/|/tmp/)", raw.strip("\"'"))
+                        or (not IS_WIN and raw.strip("\"'").startswith("/")))
         if not (absolute and is_temp_inside(ab) and rel_in_root(ab, root) is None):
             return ("ask", f"폴더째 지우는 명령입니다({raw}). 실행해도 되는지 확인이 필요합니다.")
 
